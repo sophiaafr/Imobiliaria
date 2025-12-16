@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Detalhes do Imóvel</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Imobiliária Exemplo</h1>
+    <nav>
+      <a href="index.html">Buscar</a>
+      <a href="admin.html">Área Administrativa</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="detailContainer"></div>
+  </main>
+
+  <footer class="footer">
+    <small>Exercício acadêmico — Projeto de Imobiliária</small>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      if (!id) {
+        document.getElementById('detailContainer').innerHTML = '<p>Imóvel não especificado.</p>';
+      } else {
+        renderPropertyDetails(id);
+      }
+    });
+  </script>
+</body>
+</html>

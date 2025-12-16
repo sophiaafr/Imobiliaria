@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin - Imobiliária</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Área Administrativa</h1>
+    <nav>
+      <a href="index.html">Área Pública</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container" id="adminMain">
+    <section id="loginSection" class="card">
+      <h2>Login</h2>
+      <form id="loginForm" class="form-grid">
+        <input id="adminUser" placeholder="Usuário" required />
+        <input id="adminPass" placeholder="Senha" type="password" required />
+        <button class="btn" type="submit">Entrar</button>
+      </form>
+      <p><small>Usuário: <b>admin</b> — Senha: <b>admin123</b></small></p>
+    </section>
+
+    <section id="adminPanel" style="display:none">
+      <div class="card">
+        <h2>Cadastrar / Editar Imóvel</h2>
+        <form id="propertyForm" class="form-grid">
+          <input id="propId" type="hidden" />
+          <input id="title" placeholder="Título" required />
+          <textarea id="description" placeholder="Descrição" rows="3"></textarea>
+          <select id="type">
+            <option>Casa</option>
+            <option>Apartamento</option>
+            <option>Terreno</option>
+            <option>Comercial</option>
+          </select>
+          <select id="status">
+            <option>Venda</option>
+            <option>Aluguel</option>
+          </select>
+          <input id="price" type="number" placeholder="Preço (R$)" required />
+          <input id="city" placeholder="Cidade" />
+          <input id="neighborhood" placeholder="Bairro" />
+          <input id="rooms" type="number" placeholder="Quartos" />
+          <input id="bathrooms" type="number" placeholder="Banheiros" />
+          <input id="parking" type="number" placeholder="Vagas" />
+          <input id="areaTotal" type="number" placeholder="Área total (m²)" />
+          <input id="address" placeholder="Endereço (Rua, Nº, CEP)" />
+          <input id="images" type="file" accept="image/*" multiple />
+          <div>
+            <button class="btn" type="submit">Salvar</button>
+            <button id="cancelEdit" class="btn muted" type="button">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Imóveis Cadastrados</h2>
+        <div id="adminList"></div>
+      </div>
+
+      <div class="card">
+        <h2>Relatórios</h2>
+        <div class="charts-grid">
+          <canvas id="chartStatus" width="400" height="200"></canvas>
+          <canvas id="chartType" width="400" height="200"></canvas>
+          <canvas id="chartCity" width="400" height="200"></canvas>
+          <canvas id="chartPriceSum" width="400" height="200"></canvas>
+          <canvas id="chartClicks" width="400" height="200"></canvas>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <button id="logoutBtn" class="btn muted">Sair</button>
+        <button id="resetData" class="btn danger">Resetar dados (recarrega 30 exemplos)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Exercício acadêmico — Área administrativa</small>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

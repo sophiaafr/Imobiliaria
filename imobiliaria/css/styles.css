@@ -1,0 +1,46 @@
+:root {
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --accent:#0b6efd;
+    --muted:#6b7280;
+    --danger:#e11d48;
+  }
+  *{box-sizing:border-box}
+  body{
+    font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    margin:0;
+    background:var(--bg);
+    color:#111827;
+  }
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 18px;
+    background:#fff;
+    border-bottom:1px solid #e6e9ef;
+  }
+  .topbar h1{margin:0;font-size:18px}
+  .topbar nav a{margin-left:12px;color:var(--accent);text-decoration:none}
+  .container{max-width:1100px;margin:24px auto;padding:0 16px}
+  .card{background:var(--card);padding:16px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.04);margin-bottom:16px}
+  .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  .property{background:var(--card);border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+  .prop-img{height:160px;background:#ddd;overflow:hidden}
+  .prop-img img{width:100%;height:100%;object-fit:cover}
+  .prop-body{padding:10px}
+  .prop-title{font-weight:700;margin:0;font-size:15px}
+  .prop-sub{font-size:13px;color:var(--muted)}
+  .btn{background:var(--accent);color:#fff;border:0;padding:8px 10px;border-radius:8px;cursor:pointer}
+  .btn.muted{background:#eef2ff;color:var(--accent)}
+  .btn.danger{background:var(--danger);color:white}
+  .footer{text-align:center;padding:18px 8px;color:var(--muted);font-size:13px}
+  .form-grid input, .form-grid textarea, .form-grid select{padding:8px;border-radius:8px;border:1px solid #e6e9ef;background:white}
+  .admin-row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px;border-bottom:1px dashed #eee}
+  .small{font-size:12px;color:var(--muted)}
+  .charts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+  /* Map modal tweaks */
+#mapModal { display: none; align-items: center; justify-content: center; }
+#mapModal .leaflet-container { height: 100%; width: 100%; }
+#mapContainer { width: 100%; height: 640px; }
